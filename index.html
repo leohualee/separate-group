@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活科技分組小幫手</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>生活科技分組小幫手</h1>
+        
+        <div class="info-box">
+            <p>💡 請在下方分別輸入男生和女生的資料，每行一位同學。</p>
+            <p>格式為：姓名,成績</p>
+            <p><b>例如：</b><br>
+            王小明,85<br>
+            林美利,78<br>
+            如不需成績分組，僅輸入姓名即可</p>
+        </div>
+
+        <div class="input-group-gender">
+            <div class="gender-input">
+                <label for="maleData">男生資料：</label>
+                <textarea id="maleData" placeholder="例如：
+王小明,85
+陳大華,92"></textarea>
+            </div>
+            <div class="gender-input">
+                <label for="femaleData">女生資料：</label>
+                <textarea id="femaleData" placeholder="例如：
+林美利,78
+張小花,95"></textarea>
+            </div>
+        </div>
+
+        <div class="seating-mode-selection">
+            <input type="radio" id="groupSeating" name="seatingMode" value="group" checked>
+            <label for="groupSeating">分組座位</label>
+            <input type="radio" id="classroomSeating" name="seatingMode" value="classroom">
+            <label for="classroomSeating">教室座位</label>
+        </div>
+
+        <div id="groupModeInputs">
+            <div class="group-mode-selection">
+                <input type="radio" id="byGroupSize" name="groupMode" value="size" checked>
+                <label for="byGroupSize">指定每組人數</label>
+                <input type="radio" id="byGroupCount" name="groupMode" value="count">
+                <label for="byGroupCount">指定分組數量</label>
+            </div>
+            <div id="groupSizeInput">
+                <label for="groupSize">每組人數：</label>
+                <div class="stepper">
+                    <button class="stepper-button minus" data-target="groupSize">-</button>
+                    <input type="number" id="groupSize" value="6" min="1">
+                    <button class="stepper-button plus" data-target="groupSize">+</button>
+                </div>
+            </div>
+            <div id="groupCountInput" class="hidden">
+                <label for="groupCount">分組數量：</label>
+                <div class="stepper">
+                    <button class="stepper-button minus" data-target="groupCount">-</button>
+                    <input type="number" id="groupCount" value="6" min="1">
+                    <button class="stepper-button plus" data-target="groupCount">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="classroomModeInputs" class="hidden">
+            <div class="input-container">
+                <label for="rowCount">教室排數：</label>
+                <div class="stepper">
+                    <button class="stepper-button minus" data-target="rowCount">-</button>
+                    <input type="number" id="rowCount" value="6" min="1">
+                    <button class="stepper-button plus" data-target="rowCount">+</button>
+                </div>
+            </div>
+            <div class="input-container">
+                <label for="colCount">教室行數：</label>
+                <div class="stepper">
+                    <button class="stepper-button minus" data-target="colCount">-</button>
+                    <input type="number" id="colCount" value="6" min="1">
+                    <button class="stepper-button plus" data-target="colCount">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <label for="gradeInput">年級：</label>
+            <input type="text" id="gradeInput" placeholder="例如：8">
+            <label for="classInput">班級：</label>
+            <input type="text" id="classInput" placeholder="例如：02">
+        </div>
+
+        <div class="button-group">
+            <button onclick="processDataAndShowStudents()">載入學生名單</button>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>學生名單</h2>
+            <div id="studentList"></div>
+            <div class="button-group" style="margin-top: 20px;">
+                <button onclick="groupStudents('random')">隨機分組</button>
+                <button onclick="groupStudents('gender')">性別平衡常態分組</button>
+                <button onclick="groupStudents('score')">成績及性別常態分組</button>
+            </div>
+        </div>
+
+        <div id="seatingChart" class="hidden">
+            <h2 id="seatingTitle">座位安排</h2>
+            <div id="groupSeatingArea"></div>
+            <div class="button-group" style="margin-top: 20px;">
+                <button onclick="showTaskAssignment()">確認座位並開始分工</button>
+            </div>
+        </div>
+
+        <div id="taskAssignment" class="hidden">
+            <h2>工作分工</h2>
+            <div id="taskInputContainer">
+                <input type="text" id="newTask" placeholder="輸入工作名稱，例如：簡報製作">
+                <button onclick="addTask()">新增工作</button>
+            </div>
+            <div id="taskList"></div>
+            <div id="taskStudents"></div>
+        </div>
+
+        <div class="button-group-bottom hidden" id="downloadButtons">
+            <button onclick="downloadSeatingChart()">下載座位表 (JPG)</button>
+            <button id="downloadExcelButton" onclick="downloadExcel()">下載分組名單 (Excel)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
