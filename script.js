@@ -91,21 +91,29 @@ function processDataAndShowStudents() {
 
     students = [
         ...maleLines.map(line => {
-            const [name, score] = line.split(',');
+            const parts = line.split(',');
+            const studentId = parts[0] ? parseInt(parts[0].trim()) : null;
+            const name = parts[1] ? parts[1].trim() : '';
+            const score = parts[2] ? parseInt(parts[2].trim()) : null;
             return {
-                name: name ? name.trim() : '',
+                id: studentId,
+                name: name,
                 gender: '男',
-                score: score ? parseInt(score.trim()) : null,
+                score: score,
                 assignedTasks: [],
-                seatingId: null // 儲存學生對應的座位代號
+                seatingId: null
             };
         }),
         ...femaleLines.map(line => {
-            const [name, score] = line.split(',');
+            const parts = line.split(',');
+            const studentId = parts[0] ? parseInt(parts[0].trim()) : null;
+            const name = parts[1] ? parts[1].trim() : '';
+            const score = parts[2] ? parseInt(parts[2].trim()) : null;
             return {
-                name: name ? name.trim() : '',
+                id: studentId,
+                name: name,
                 gender: '女',
-                score: score ? parseInt(score.trim()) : null,
+                score: score,
                 assignedTasks: [],
                 seatingId: null
             };
@@ -116,6 +124,8 @@ function processDataAndShowStudents() {
         alert('請輸入學生名單！');
         return;
     }
+    
+    students.sort((a, b) => a.id - b.id);
 
     displayStudentList();
 }
@@ -667,8 +677,6 @@ function downloadExcel() {
         ['座號', '姓名', '組別', '座位', '成績', '分工']
     ];
 
-    let studentIndex = 1; // 用於產生座號
-
     seatingDatabase.forEach(seat => {
         if (seat.assignedStudent) {
             const student = seat.assignedStudent;
@@ -681,10 +689,10 @@ function downloadExcel() {
             const combinedSeat = `${groupNumber}-${seatNumber}`;
 
             data.push([
-                studentIndex++,
+                student.id,
                 student.name,
-                groupNumber, // 保留組別欄位
-                combinedSeat, // 新增座位欄位，呈現為「組別-座位」格式
+                groupNumber,
+                combinedSeat,
                 student.score,
                 student.assignedTasks.join(', ')
             ]);
